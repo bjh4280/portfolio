@@ -87,7 +87,7 @@ export default async function Home() {
           <span>{profile.location}</span>
           <span className="status" data-open={profile.available}>
             {profile.available
-              ? "웹 서버 보안프로그래밍 수강 중 · 연락 환영"
+              ? "연락 환영"
               : "지금은 답장이 늦을 수 있습니다"}
           </span>
         </div>
@@ -137,27 +137,36 @@ export default async function Home() {
           <ul className="strengths">
             <li className="strength">
               <Flame size={22} strokeWidth={1.5} className="icon" aria-hidden="true" />
-              <h3 className="strength-title">포기하지 않는 끈기</h3>
+              <h3 className="strength-title">막힌 곳을 기록으로 남깁니다</h3>
               <p>
-                배포 오류가 나도 원인을 끝까지 찾아 고쳤고, 이 포트폴리오도 일곱
-                단계로 계속 다듬어 왔습니다.
+                배포 오류나 취약점을 만날 때마다 원인과 고친 방법을 학습 로그{" "}
+                {logs.length}개로 남겼습니다.
               </p>
+              <Link href="/log" className="strength-link">
+                학습 로그 보기 <span aria-hidden="true">→</span>
+              </Link>
             </li>
             <li className="strength">
               <ShieldCheck size={22} strokeWidth={1.5} className="icon" aria-hidden="true" />
-              <h3 className="strength-title">서버에서 다시 확인하는 습관</h3>
+              <h3 className="strength-title">받은 값은 서버에서 다시 검사합니다</h3>
               <p>
-                입력값, 권한, 가격처럼 사용자가 보낸 값은 서버에서 다시 확인하도록
-                만들었습니다.
+                문의 API는 본문 크기, 요청 출처, 요청 횟수를 서버에서 확인합니다.
+                고치기 전과 후의 코드를 나란히 볼 수 있습니다.
               </p>
+              <Link href="/log" className="strength-link">
+                취약했던 코드 보기 <span aria-hidden="true">→</span>
+              </Link>
             </li>
             <li className="strength">
               <Search size={22} strokeWidth={1.5} className="icon" aria-hidden="true" />
-              <h3 className="strength-title">스스로 점검하는 태도</h3>
+              <h3 className="strength-title">못 한 것도 구분해서 적습니다</h3>
               <p>
-                방어한 것뿐 아니라 아직 부족한 점도 보안 점검 리포트에 솔직하게
-                기록합니다.
+                방어한 것과 아직 적용하지 못한 것(CSP 등)을 점검 리포트에 나눠
+                적었습니다.
               </p>
+              <Link href="/log#report" className="strength-link">
+                점검 리포트 보기 <span aria-hidden="true">→</span>
+              </Link>
             </li>
           </ul>
         </Reveal>
@@ -277,13 +286,10 @@ export default async function Home() {
                 <span className="sec-ok">[OK]</span> DB 접속 정보·API 키를 환경변수로 분리
               </li>
               <li>
-                <span className="sec-ok">[OK]</span> Vercel 배포로 HTTPS 통신
-              </li>
-              <li>
-                <span className="sec-ok">[OK]</span> 문의 폼 요청 횟수 제한 (IP당 10분 5회)
-              </li>
-              <li>
                 <span className="sec-ok">[OK]</span> 같은 사이트에서 온 요청만 허용 (Origin 확인)
+              </li>
+              <li>
+                <span className="sec-ok">[OK]</span> 요청 본문 크기 제한 (10KB, 실제 크기로 검사)
               </li>
               <li>
                 <span className="sec-ok">[OK]</span> 보안 응답 헤더 (클릭재킹·MIME 스니핑 방지)
@@ -291,10 +297,19 @@ export default async function Home() {
               <li>
                 <span className="sec-ok">[OK]</span> 취약점 제보 창구 (security.txt)
               </li>
+              <li>
+                <span className="sec-part">[부분]</span> 요청 횟수 제한 (IP당 10분 5회) — 서버 메모리에 저장해서 서버가 여러 개로 나뉘면 횟수가 따로 셉니다
+              </li>
+              <li>
+                <span className="sec-no">[미적용]</span> CSP — 테마 스크립트에 nonce 설정이 필요해 이번에는 넣지 않았습니다
+              </li>
+              <li>
+                <span className="sec-no">[미적용]</span> 의존성 취약점 점검 (npm audit) 정기 실행
+              </li>
             </ul>
             <p className="sec-more">
               <Link href="/log#report">
-                점검 결과와 남은 한계 보기 <span aria-hidden="true">→</span>
+                점검 결과와 남은 계획 보기 <span aria-hidden="true">→</span>
               </Link>
             </p>
           </div>

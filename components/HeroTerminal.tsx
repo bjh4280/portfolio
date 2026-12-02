@@ -135,7 +135,7 @@ export default function HeroTerminal({
           <span className="t-prompt">$</span> ./status
         </p>
         <p className="t-line t-out" style={line(7)}>
-          <span className="t-ok">[OK]</span> 웹 서버 보안프로그래밍 수강 중
+          <span className="t-ok">[OK]</span> 연락 환영
         </p>
 
         {entries.map((entry) => (

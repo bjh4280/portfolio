@@ -2891,6 +2891,32 @@ html[data-gate="pending"] body {
   font-size: 0.9rem;
 }
 
+.sec-part {
+  color: var(--brass-text);
+  font-weight: 600;
+  margin-right: 0.4rem;
+}
+
+.sec-no {
+  color: var(--muted);
+  font-weight: 600;
+  margin-right: 0.4rem;
+}
+
+.strength-link {
+  display: inline-block;
+  margin-top: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--brass-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.strength-link:hover {
+  color: var(--burgundy);
+}
+
 @media (max-width: 40rem) {
   .rep-rows > div {
     grid-template-columns: minmax(0, 1fr);
@@ -2941,6 +2967,281 @@ html[data-gate="pending"] body {
 @media (prefers-reduced-motion: reduce) {
   .log-item {
     animation: none;
+  }
+}
+
+/* ---------- 학습 로그: 접이식 목록 (git graph 스타일) ---------- */
+
+.log-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  margin: 0 0 1rem;
+}
+
+.log-bar .log-cmd {
+  margin: 0;
+}
+
+.log-list {
+  border-top: 0;
+}
+
+.log-row {
+  position: relative;
+  padding-left: 2.7rem;
+  border-bottom: 1px solid var(--rule);
+  animation: log-in 0.35s ease both;
+  animation-delay: calc(var(--n, 0) * 45ms);
+}
+
+/* 세로 레일 */
+.log-row::before {
+  content: "";
+  position: absolute;
+  left: 1.1rem;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  transform: translateX(-50%);
+  background: #b9b5aa;
+}
+
+.log-row:first-child::before {
+  top: 1.65rem;
+}
+
+.log-row:last-child::before {
+  bottom: auto;
+  height: 1.65rem;
+}
+
+.log-row:only-child::before {
+  display: none;
+}
+
+:root[data-theme="dark"] .log-row::before {
+  background: #3d4049;
+}
+
+/* 커밋 점: 일반 기록은 빈 점, 직접 방어한 취약점은 채운 점 */
+.log-row::after {
+  content: "";
+  position: absolute;
+  left: 1.1rem;
+  top: 1.1rem;
+  box-sizing: border-box;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 3px solid var(--brass-text);
+  border-radius: 50%;
+  background: var(--paper);
+  transform: translateX(-50%);
+}
+
+.log-row-vuln {
+  background: color-mix(in srgb, var(--burgundy) 6%, transparent);
+  box-shadow: inset 3px 0 0 var(--burgundy);
+}
+
+.log-row-vuln::after {
+  border-color: var(--burgundy);
+  background: var(--burgundy);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--burgundy) 22%, transparent);
+}
+
+/* 태그 계열별 색 */
+.log-tag {
+  --tag-c: var(--brass-text);
+  padding: 0 0.4rem;
+  border: 1px solid color-mix(in srgb, var(--tag-c) 45%, transparent);
+  background: color-mix(in srgb, var(--tag-c) 9%, transparent);
+  color: var(--tag-c);
+}
+
+.log-tag-input {
+  --tag-c: #3d5a80;
+}
+
+.log-tag-access {
+  --tag-c: #6b4a8a;
+}
+
+.log-tag-infra {
+  --tag-c: #1f6f6a;
+}
+
+:root[data-theme="dark"] .log-tag-input {
+  --tag-c: #8fb0d9;
+}
+
+:root[data-theme="dark"] .log-tag-access {
+  --tag-c: #b79ad6;
+}
+
+:root[data-theme="dark"] .log-tag-infra {
+  --tag-c: #6fc2bb;
+}
+
+.log-sum {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-areas:
+    "no title tags chev"
+    ". excerpt tags chev";
+  align-items: center;
+  gap: 0.15rem 0.9rem;
+  padding: 0.95rem 0.5rem 0.95rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.log-sum::-webkit-details-marker {
+  display: none;
+}
+
+.log-sum:hover .log-sum-title {
+  color: var(--accent);
+}
+
+.log-sum:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.log-sum .log-no {
+  grid-area: no;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.log-sum-title {
+  grid-area: title;
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.log-sum-excerpt {
+  grid-area: excerpt;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+details[open] > .log-sum .log-sum-excerpt {
+  display: none;
+}
+
+.log-sum-tags {
+  grid-area: tags;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.84rem; /* 최소 약 12px */
+}
+
+.log-chev {
+  grid-area: chev;
+  color: var(--brass-text);
+  font-family: var(--font-mono);
+  transition: transform 0.15s ease;
+}
+
+details[open] > .log-sum .log-chev {
+  transform: rotate(90deg);
+}
+
+.log-pill {
+  padding: 0 0.45rem;
+  border: 1px solid currentColor;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.log-pill-fix {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.log-pill-pick {
+  color: var(--brass-text);
+  border-style: dashed;
+}
+
+.log-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 29rem);
+  gap: 1rem 2rem;
+  align-items: start;
+  padding: 0.1rem 0.5rem 1.3rem 0;
+}
+
+.log-body .log-learned {
+  font-size: 0.95rem;
+}
+
+.log-body .snippet {
+  margin: 0;
+  max-width: none;
+}
+
+.log-pick-note {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--brass-text);
+}
+
+@media (max-width: 52rem) {
+  .log-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .log-sum {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "no title chev"
+      ". excerpt ."
+      ". tags .";
+  }
+
+  .log-sum-excerpt {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .log-sum-tags {
+    margin-top: 0.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .log-row {
+    animation: none;
+  }
+
+  .log-chev {
+    transition: none;
+  }
+}
+
+@media print {
+  .log-row::before,
+  .log-row::after {
+    display: none;
   }
 }
 
