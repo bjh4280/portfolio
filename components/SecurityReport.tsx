@@ -107,44 +107,53 @@ const NEXT_STEPS = [
 
 // 수업에서 다룬 주제가 이 사이트와 수업 프로젝트에 어떻게 적용됐는지 한눈에 보는 표입니다.
 // 번호는 학습 로그(/log)의 항목 번호입니다. 적용하지 않은 곳은 이유를 적습니다.
-const COVERAGE: { topic: string; site: string; course: string }[] = [
+// owasp: OWASP Top 10:2025 기준 분류 (대표 항목 하나 이상)
+const COVERAGE: { topic: string; owasp: string; site: string; course: string }[] = [
   {
     topic: "입력 검증",
+    owasp: "A05",
     site: "이름·이메일·메시지 길이와 형식 검증, 본문 10KB 제한 (#02, #09)",
     course: "쿠키 값도 서버에서 다시 검증 (#05)",
   },
   {
     topic: "XSS",
+    owasp: "A05",
     site: "방문자 입력을 HTML로 넣지 않습니다. dangerouslySetInnerHTML은 고정된 테마·입장 스크립트 두 곳뿐입니다.",
     course: "dangerouslySetInnerHTML을 지우고 자동 이스케이프 사용 (#09)",
   },
   {
     topic: "NoSQL 인젝션",
+    owasp: "A05",
     site: "문의 값이 문자열인지 확인한 뒤에만 저장하고, 방문자 입력으로 DB를 조회하지 않습니다.",
     course: "입력의 타입 확인과 이스케이프 (#11)",
   },
   {
     topic: "인증·인가·IDOR",
+    owasp: "A01 · A07",
     site: "해당 없음 (로그인 기능이 없습니다)",
     course: "비밀번호 해시, 세션, role·소유권 검사, 404 처리 (#01~#07, #12)",
   },
   {
     topic: "시크릿 관리",
+    owasp: "A02",
     site: ".env로 분리하고 .gitignore로 제외 (#03, #04)",
     course: "시크릿이 없으면 바로 실패시키기 (#10)",
   },
   {
     topic: "Rate Limiting",
+    owasp: "A06 · A07",
     site: "문의 폼: 같은 IP는 10분에 5번 (#05)",
     course: "로그인 시도 횟수 제한 (#13)",
   },
   {
     topic: "보안 헤더",
+    owasp: "A02",
     site: "4개 적용, CSP는 아직 없음 (#07)",
     course: "보안 헤더 추가 (#14)",
   },
   {
     topic: "CSRF",
+    owasp: "A01",
     site: "Origin이 같은 사이트일 때만 요청 허용 (#06)",
     course: "—",
   },
@@ -290,6 +299,7 @@ export default function SecurityReport() {
           <thead>
             <tr>
               <th scope="col">수업 주제</th>
+              <th scope="col">OWASP 2025</th>
               <th scope="col">이 포트폴리오</th>
               <th scope="col">수업 프로젝트</th>
             </tr>
@@ -298,6 +308,9 @@ export default function SecurityReport() {
             {COVERAGE.map((row) => (
               <tr key={row.topic}>
                 <th scope="row">{row.topic}</th>
+                <td data-label="OWASP 2025" className="rep-owasp">
+                  {row.owasp}
+                </td>
                 <td data-label="이 포트폴리오">{row.site}</td>
                 <td data-label="수업 프로젝트">{row.course}</td>
               </tr>
@@ -305,6 +318,10 @@ export default function SecurityReport() {
           </tbody>
         </table>
       </div>
+      <p className="rep-owasp-note">
+        분류 기준은 OWASP Top 10:2025입니다. 아직 다루지 못한 항목은 A03(소프트웨어
+        공급망: 의존성 점검을 정기적으로 하지 않음)과 A09(보안 로깅·알림)입니다.
+      </p>
 
       <p className="log-cmd">
         <span aria-hidden="true">$ </span>cat TODO.md
