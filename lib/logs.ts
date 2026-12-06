@@ -104,7 +104,7 @@ export const logs: LogEntry[] = [
     learned:
       "보안 연구자가 취약점을 발견했을 때 어디로 알리면 되는지 알려 주는 표준 파일(RFC 9116)입니다. /.well-known/security.txt 경로에 연락처와 유효 기간을 적어 두었습니다.",
     file: "security.txt",
-    code: "Contact: mailto:bjh4280@gmail.com\nExpires: 2027-11-01T00:00:00.000Z\nPreferred-Languages: ko, en\nCanonical: https://portfolio-five-lac-76.vercel.app/.well-known/security.txt",
+    code: "Contact: mailto:bjh4280@gmail.com\nExpires: 2027-11-01T00:00:00.000Z\nPreferred-Languages: ko, en\nCanonical: https://jongbae-portfolio.vercel.app/.well-known/security.txt",
     check: "배포 후 /.well-known/security.txt 주소가 열리는지 확인. 유효 기간(Expires) 전에 갱신",
     vuln: false,
   },

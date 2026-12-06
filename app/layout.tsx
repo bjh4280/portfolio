@@ -21,7 +21,7 @@ const siteDescription =
   "중부대학교 정보보호학과 2학년 배종현의 포트폴리오. 보안을 생각하며 웹을 만들고 배포합니다.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://portfolio-five-lac-76.vercel.app"),
+  metadataBase: new URL("https://jongbae-portfolio.vercel.app"),
   title: { default: siteTitle, template: "%s — 배종현" },
   description: siteDescription,
   twitter: { card: "summary_large_image" },

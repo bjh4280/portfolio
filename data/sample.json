@@ -26,7 +26,7 @@
     ],
     "links": [
       { "label": "GitHub", "url": "https://github.com/bjh4280/portfolio" },
-      { "label": "Vercel", "url": "https://portfolio-five-lac-76.vercel.app/" }
+      { "label": "Vercel", "url": "https://jongbae-portfolio.vercel.app/" }
     ]
   },
   "projects": [
@@ -36,7 +36,7 @@
       "summary": "연락 폼의 메시지를 DB에 저장하고 메일로 알려줍니다.",
       "description": "Next.js와 MongoDB로 만든 개인 포트폴리오입니다. 문의 폼에 서버 측 입력값 검증, 요청 횟수 제한, Origin 확인, 보안 응답 헤더를 적용했습니다.",
       "stack": ["Next.js", "MongoDB", "Resend"],
-      "url": "https://portfolio-five-lac-76.vercel.app/",
+      "url": "https://jongbae-portfolio.vercel.app/",
       "repo": "https://github.com/bjh4280/portfolio",
       "order": 1
     },

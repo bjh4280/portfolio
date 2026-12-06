@@ -3,7 +3,7 @@
 배종현의 개인 포트폴리오 사이트입니다.
 수업에서 배운 웹 보안을 이 사이트에 직접 적용하고, 적용한 내용과 아직 부족한 점을 사이트 안에 기록했습니다.
 
-- 배포 사이트: https://portfolio-five-lac-76.vercel.app
+- 배포 사이트: https://jongbae-portfolio.vercel.app
 
 ## 페이지
 
@@ -35,7 +35,7 @@
 | 비밀값을 환경변수로 분리하고 `.env*`는 커밋하지 않음 | `.gitignore` |
 
 아직 부족한 점(CSP 미적용, 메모리 기반 횟수 제한 등)은 사이트의
-[보안 점검 리포트](https://portfolio-five-lac-76.vercel.app/log#report)에 정리했습니다.
+[보안 점검 리포트](https://jongbae-portfolio.vercel.app/log#report)에 정리했습니다.
 
 ## 실행 방법
 
